@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Linux Workstation Build | A1Gh0st
+title: "Lenovo Legion Laptop: Cybersecurity Workstation | A1Gh0st"
 permalink: /projects/linux-workstation/
 ---
 
@@ -17,10 +17,10 @@ permalink: /projects/linux-workstation/
 </nav>
 
 <div class="a1-projects a1-lab">
-<p class="a1-breadcrumb"><a href="/projects/">Projects</a> / Linux Workstation Build</p>
+<p class="a1-breadcrumb"><a href="/projects/">Projects</a> / Lenovo Legion Laptop: Cybersecurity Workstation</p>
 <div class="a1-lab-header">
   <p class="a1-kicker">PROJECT 003 / ENGINEERING FIELD REPORT / PEN SERIES</p>
-  <h1>Linux Workstation Build</h1>
+  <h1>Lenovo Legion Laptop: Cybersecurity Workstation</h1>
   <span class="a1-status" style="background:#143a38;color:#86f1d4;border-color:#297e79;">Baseline operational</span>
   <p class="a1-lead">Repurposing a Lenovo Legion Y540 as an encrypted, dedicated Ubuntu workstation for authorized cybersecurity learning and technical projects.</p>
   <div class="a1-tags"><span>Ubuntu</span><span>Linux</span><span>LUKS2</span><span>UFW</span><span>Hardware</span></div>
@@ -57,7 +57,7 @@ The corrected PDF documents hardware discovery, drive preparation, Ubuntu instal
   width="100%"
   height="750"
   style="border:1px solid #00e5ff; border-radius:8px;"
-  title="A1Gh0st Linux Workstation Build Report">
+  title="A1Gh0st Lenovo Legion Laptop: Cybersecurity Workstation Report">
 </iframe>
 
 <p><a href="/A1Gh0st_Linux_Workstation_Build_Report_Corrected.pdf" target="_blank" rel="noopener noreferrer">Open Full Report in New Tab</a></p>
