@@ -52,29 +52,18 @@ The report records successful encrypted Ubuntu boot, manual and post-reboot lab 
 
 The corrected PDF documents hardware discovery, drive preparation, Ubuntu installation, encrypted storage, system configuration, photographic evidence, a chronological command log, an alphabetical command dictionary and a reproducible walkthrough.
 
-{% assign report = site.static_files | where: "name", "A1Gh0st_Linux_Workstation_Build_Report_Corrected.pdf" | first %}
-{% unless report %}
-{% assign report = site.static_files | where: "name", "A1Gh0st_Linux_Workstation_Build_Report_Text_Edition.pdf" | first %}
-{% endunless %}
-{% if report %}
-{% if report.name contains "Text_Edition" %}
-<p><strong>Text edition:</strong> All 33 source pages are represented, with the written report and figure captions. Original photographs and page design are omitted. The original illustrated PDF has not yet been uploaded.</p>
-{% endif %}
 <iframe
-  src="{{ report.path | relative_url }}"
+  src="/A1Gh0st_Linux_Workstation_Build_Report_Corrected.pdf"
   width="100%"
   height="750"
   style="border:1px solid #00e5ff; border-radius:8px;"
   title="A1Gh0st Linux Workstation Build Report">
 </iframe>
 
-<p><a href="{{ report.path | relative_url }}" target="_blank" rel="noopener noreferrer">Open Full Report in New Tab</a></p>
+<p><a href="/A1Gh0st_Linux_Workstation_Build_Report_Corrected.pdf" target="_blank" rel="noopener noreferrer">Open Full Report in New Tab</a></p>
 
 <h2>Download</h2>
-<p><a href="{{ report.path | relative_url }}" download>Download Full Report (PDF)</a></p>
-{% else %}
-<p>The PDF is pending upload.</p>
-{% endif %}
+<p><a href="/A1Gh0st_Linux_Workstation_Build_Report_Corrected.pdf" download>Download Full Report (PDF)</a></p>
 
 **Safety note:** The report contains destructive storage commands. Only use them on drives you own, intend to erase, and have backed up. Verify device identifiers before execution.
 
