@@ -1,0 +1,3040 @@
+%PDF-1.4
+%ASCII text edition
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 33 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R 16 0 R 18 0 R 20 0 R 22 0 R 24 0 R 26 0 R 28 0 R 30 0 R 32 0 R 34 0 R 36 0 R 38 0 R 40 0 R 42 0 R 44 0 R 46 0 R 48 0 R 50 0 R 52 0 R 54 0 R 56 0 R 58 0 R 60 0 R 62 0 R 64 0 R 66 0 R 68 0 R 70 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Title (A1Gh0st Linux Workstation Build Report - Text Edition) /Author (A1Gh0st) >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 2130 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.965 Tf 10.195 TL 36 706 Td
+(TEXT EDITION OF THE CORRECTED 33-PAGE REPORT) Tj
+T*
+(Original photographs and original page design are omitted.) Tj
+T*
+(Photographic captions and report text are retained.) Tj
+T*
+() Tj
+T*
+(A1GH0ST / ENGINEERING FIELD REPORT / PEN SERIES) Tj
+T*
+() Tj
+T*
+( Linux workstation) Tj
+T*
+( build report) Tj
+T*
+( Lenovo Legion Y540 | Ubuntu 24.04.5 LTS | December 1, 2026) Tj
+T*
+( From Windows hardware inventory and offline drive preparation to an encrypted Ubuntu workstation) Tj
+T*
+( with persistent lab storage, a baseline firewall and verified NVIDIA graphics. The Nexus 5X project is) Tj
+T*
+( deliberately outside this report.) Tj
+T*
+( 01 Hardware discovery, live boot and drive erasure) Tj
+T*
+( 02 Ubuntu installation, encryption and clock correction) Tj
+T*
+( 03 Encrypted lab storage, permissions and persistent startup) Tj
+T*
+( 04 Firewall, system updates and NVIDIA driver validation) Tj
+T*
+( 05 Alphabetical command dictionary and troubleshooting) Tj
+T*
+( 06 Reproducible step-by-step installation guide) Tj
+T*
+() Tj
+T*
+( CAUTION: This report contains destructive commands. They are a historical record and) Tj
+T*
+( a guide only for drives you own, intend to erase, and have backed up. Never copy) Tj
+T*
+( device names blindly.) Tj
+T*
+() Tj
+T*
+( Evidence: supplied photographs, conversation and the earlier expanded PEN notebook. Unique volume identifiers in) Tj
+T*
+( written examples are replaced by placeholders; the photographs are cropped to emphasize relevant terminal output) Tj
+T*
+( and minimize unrelated surroundings. Some screenshots may retain non-secret system identifiers. No passwords are) Tj
+T*
+( included. Repeated identical commands are consolidated; failed syntax is preserved separately.) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 1 of 33) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2410 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.692 Tf 9.846 TL 36 706 Td
+(EXECUTIVE SUMMARY) Tj
+T*
+() Tj
+T*
+( Final system architecture) Tj
+T*
+( The workstation was rebuilt as a single-OS Ubuntu environment. A fast NVMe SSD hosts the) Tj
+T*
+( operating system; a separate encrypted mechanical HDD provides project storage. The build) Tj
+T*
+( prioritizes data at rest, basic host firewall protection and a maintainable package-management) Tj
+T*
+( workflow.) Tj
+T*
+() Tj
+T*
+( Component                  Observed or reported configuration) Tj
+T*
+() Tj
+T*
+( CPU                        Intel Core i7-9750H; 6 cores / 12 logical processors \(earlier inventory notes\)) Tj
+T*
+() Tj
+T*
+( Graphics                   NVIDIA GeForce RTX 2060 Mobile; 6144 MiB VRAM) Tj
+T*
+() Tj
+T*
+( System disk                WD PC SN520 512 GB NVMe; 476.9 GiB reported) Tj
+T*
+() Tj
+T*
+( Lab disk                   Seagate ST1000LM049 1 TB SATA; 931.5 GiB reported) Tj
+T*
+() Tj
+T*
+( OS / kernel                Ubuntu 24.04.5 LTS; 7.0.0-44-generic verified) Tj
+T*
+() Tj
+T*
+( Lab filesystem             LUKS2 > mapped device > ext4 > /mnt/lab) Tj
+T*
+() Tj
+T*
+( Lab capacity               916 GiB filesystem; 870 GiB available at initial mount) Tj
+T*
+() Tj
+T*
+( Security baseline          UFW active; deny incoming / allow outgoing; low logging) Tj
+T*
+() Tj
+T*
+( GPU driver                 595.99.02; nvidia-driver-595-open package; CUDA compatibility 13.2) Tj
+T*
+() Tj
+T*
+( Storage layers) Tj
+T*
+( 512 GB NVMe SSD) Tj
+T*
+(   EFI \(vfat, 1 GiB\) + /boot \(ext4, 2 GiB\)) Tj
+T*
+(   LUKS container -> dm-crypt -> LVM -> ext4 -> /) Tj
+T*
+() Tj
+T*
+( 1 TB SATA HDD) Tj
+T*
+(   GPT -> sda1 -> LUKS2 -> lab_storage -> ext4 -> /mnt/lab) Tj
+T*
+() Tj
+T*
+( Verified: successful encrypted Ubuntu boot, manual and post-reboot lab mount, firewall activation, kernel update and) Tj
+T*
+( working NVIDIA driver. Outstanding: NTP synchronization not independently rechecked, recovery/header backups,) Tj
+T*
+( Secure Boot state and full security audit. ADB/Fastboot have not been installed in the documented scope.) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 2 of 33) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 3126 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.738 Tf 11.184 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 01 / Inventory and discovery) Tj
+T*
+( Start in the existing Windows installation. Record model, CPU, graphics and storage. A health label is) Tj
+T*
+( not proof of drive integrity. Boot the Ubuntu USB using Safe Graphics when the regular installer) Tj
+T*
+( exhibits display corruption. Use Try Ubuntu, not Install, while preparing the drives.) Tj
+T*
+() Tj
+T*
+( 01 Windows system information) Tj
+T*
+( msinfo32) Tj
+T*
+() Tj
+T*
+( Launches the Windows System Information utility from Run or Start. It displays system summary,) Tj
+T*
+( hardware resources, components and software environment; it is a GUI launcher rather than a) Tj
+T*
+( PowerShell inventory cmdlet.) Tj
+T*
+( Result / status: Earlier instruction recovered; exact screen result not independently checked.) Tj
+T*
+( Reference: Microsoft Learn: msinfo32) Tj
+T*
+() Tj
+T*
+( 02 CPU inventory \(PowerShell\)) Tj
+T*
+( Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors) Tj
+T*
+() Tj
+T*
+( Get-CimInstance queries CIM \(Common Information Model\) instances from Windows management) Tj
+T*
+( infrastructure. Win32_Processor selects the CPU class; | passes objects to Select-Object, which) Tj
+T*
+( retains the specified properties.) Tj
+T*
+( Result / status: Reported i7-9750H at 2.60 GHz, six cores, twelve logical processors.) Tj
+T*
+( Reference: Get-Help Get-CimInstance; Get-Help Select-Object; Microsoft Learn) Tj
+T*
+() Tj
+T*
+( 03 Physical disk inventory \(PowerShell\)) Tj
+T*
+( Get-PhysicalDisk | Select-Object FriendlyName,MediaType,BusType,Size,HealthStatus) Tj
+T*
+() Tj
+T*
+( Queries storage-provider physical disk objects. FriendlyName identifies model, MediaType) Tj
+T*
+( distinguishes HDD/SSD, BusType identifies transport, Size reports bytes and HealthStatus reports) Tj
+T*
+( provider health, not a comprehensive surface test.) Tj
+T*
+( Result / status: Seagate SATA HDD and WD NVMe SSD both reported Healthy.) Tj
+T*
+( Reference: Get-Help Get-PhysicalDisk; Get-Help Select-Object) Tj
+T*
+() Tj
+T*
+( 04 Graphics inventory \(PowerShell\)) Tj
+T*
+( Get-CimInstance Win32_VideoController | Select-Object Name) Tj
+T*
+() Tj
+T*
+( Queries Windows video controller objects and selects the Name property.) Tj
+T*
+( Result / status: NVIDIA GeForce RTX 2060 reported.) Tj
+T*
+( Reference: Get-Help Get-CimInstance; Get-Help Select-Object) Tj
+T*
+() Tj
+T*
+( 05 List block devices) Tj
+T*
+( lsblk) Tj
+T*
+() Tj
+T*
+( Lists Linux block devices and partitions in a tree. Default columns include size, type, removable) Tj
+T*
+( status and mounts; loop devices may also appear.) Tj
+T*
+( Result / status: Initial HDD, NVMe SSD and Ubuntu USB detected.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 3 of 33) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 850 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.563 Tf 9.681 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: Inventory and discovery) Tj
+T*
+() Tj
+T*
+( Figure 1. Corrupted installer graphics during normal boot. Safe Graphics allowed the live desktop to render correctly.) Tj
+T*
+() Tj
+T*
+( Figure 2. Live-session terminal storage discovery; disk identity was established before erasure.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 4 of 33) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 3001 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.965 Tf 10.195 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 02 / HDD overwrite and package) Tj
+T*
+( acquisition) Tj
+T*
+( 06 Detailed drive inventory) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TRAN,ROTA,TYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( -e 7 excludes major device number 7 \(loop devices\). -o selects columns: PATH full device path, SIZE) Tj
+T*
+( capacity, MODEL model, TRAN transport, ROTA rotational flag \(1 or 0\), TYPE device category,) Tj
+T*
+( MOUNTPOINTS access paths. The variant without -e 7 was also suggested.) Tj
+T*
+( Result / status: Seagate /dev/sda, WD /dev/nvme0n1 and USB /dev/sdb identified; internal partitions not mounted.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+T*
+() Tj
+T*
+( 07 Overwrite HDD [DESTRUCTIVE]) Tj
+T*
+( sudo shred -v -n 1 /dev/sda) Tj
+T*
+() Tj
+T*
+( sudo normally runs as root; shred overwrites accessible data. -v reports progress; -n 1 requests one) Tj
+T*
+( overwrite pass. /dev/sda is the entire disk, not one partition. Inaccessible or remapped sectors are) Tj
+T*
+( not independently verified.) Tj
+T*
+( Result / status: Reached 932 GiB / 932 GiB, 100%; prompt returned with no visible errors. Not a certified purge.) Tj
+T*
+( Reference: man 1 shred; GNU Coreutils manual) Tj
+T*
+() Tj
+T*
+( 08 Attempt offline APT install) Tj
+T*
+( sudo apt-get --no-download install nvme-cli) Tj
+T*
+() Tj
+T*
+( APT = Advanced Package Tool. apt-get install resolves the named package and dependencies.) Tj
+T*
+( --no-download forbids package downloads; nvme-cli is the NVMe management utility package.) Tj
+T*
+( Result / status: Failed because the required archive was not locally available.) Tj
+T*
+( Reference: man 8 apt-get) Tj
+T*
+() Tj
+T*
+( 09 Search for a local package) Tj
+T*
+( sudo find /cdrom /var/cache/apt/archives -iname 'nvme-cli*.deb' 2>/dev/null) Tj
+T*
+() Tj
+T*
+( find searches two directory trees; -iname matches names without case sensitivity. Quotes preserve) Tj
+T*
+( the wildcard for find; * matches zero or more characters. 2> redirects stderr to /dev/null \(discard\), so) Tj
+T*
+( errors are hidden.) Tj
+T*
+( Result / status: No matching package displayed.) Tj
+T*
+( Reference: man 1 find; man 1 bash) Tj
+T*
+() Tj
+T*
+( 10 Print package download URI) Tj
+T*
+( apt-get --print-uris --yes install nvme-cli) Tj
+T*
+() Tj
+T*
+( --print-uris reports package locations rather than downloading/installing; --yes automatically answers) Tj
+T*
+( affirmative prompts. URI = Uniform Resource Identifier.) Tj
+T*
+( Result / status: One missing package, about 680 kB. Downloaded via HTTPS on another computer and transferred on) Tj
+T*
+( spare USB.) Tj
+T*
+( Reference: man 8 apt-get) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 5 of 33) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 17 0 R >>
+endobj
+17 0 obj
+<< /Length 790 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: HDD overwrite and package) Tj
+T*
+( acquisition) Tj
+T*
+() Tj
+T*
+( Figure 3. HDD overwrite progress in the live Ubuntu terminal.) Tj
+T*
+() Tj
+T*
+( Figure 4. Downloaded Debian package transferred using a separate USB.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 6 of 33) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 19 0 R >>
+endobj
+19 0 obj
+<< /Length 2891 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.377 Tf 9.443 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 03 / Package integrity and SSD discovery) Tj
+T*
+( 11 Calculate the package digest) Tj
+T*
+( sha256sum ~/Downloads/nvme-cli*.deb) Tj
+T*
+() Tj
+T*
+( SHA-256 is a Secure Hash Algorithm with a 256-bit \(64 hexadecimal character\) digest. ~ expands to) Tj
+T*
+( the current home directory and * is a shell wildcard. The digest identifies the file contents; it does) Tj
+T*
+( not encrypt them.) Tj
+T*
+( Result / status: Package digest calculated on the offline Lenovo.) Tj
+T*
+( Reference: man 1 sha256sum; GNU Coreutils manual) Tj
+T*
+() Tj
+T*
+( 12 Read expected package digest) Tj
+T*
+( apt-cache show nvme-cli=2.8-1ubuntu0.1 | grep SHA256) Tj
+T*
+() Tj
+T*
+( apt-cache show reads cached package records. = specifies the exact version. The shell pipe | sends) Tj
+T*
+( text output to grep, which selects matching SHA256 lines. Trusted expected metadata is essential to) Tj
+T*
+( meaningful integrity verification.) Tj
+T*
+( Result / status: Actual and expected hashes matched.) Tj
+T*
+( Reference: man 8 apt-cache; man 1 grep; man 1 bash) Tj
+T*
+() Tj
+T*
+( 13 Install the verified local package) Tj
+T*
+( sudo dpkg -i ~/Downloads/nvme-cli*.deb) Tj
+T*
+() Tj
+T*
+( dpkg is the Debian package manager. -i installs a local .deb archive. It does not automatically fetch) Tj
+T*
+( missing dependencies; the wildcard should match only the intended package.) Tj
+T*
+( Result / status: nvme-cli version 2.8-1ubuntu0.1 installed in the live session. Live-session changes are normally lost at) Tj
+T*
+( reboot.) Tj
+T*
+( Reference: man 1 dpkg) Tj
+T*
+() Tj
+T*
+( 14 Identify NVMe controller) Tj
+T*
+( sudo nvme id-ctrl /dev/nvme0 -H) Tj
+T*
+() Tj
+T*
+( NVMe = Non-Volatile Memory Express. id-ctrl identifies the controller; /dev/nvme0 is the controller) Tj
+T*
+( device; -H renders capability bits as readable descriptions.) Tj
+T*
+( Result / status: Initially unavailable; later succeeded. Format NVM supported; Sanitize and cryptographic erase not) Tj
+T*
+( supported.) Tj
+T*
+( Reference: man 1 nvme-id-ctrl; man 1 nvme) Tj
+T*
+() Tj
+T*
+( 15 Identify NVMe namespace) Tj
+T*
+( sudo nvme id-ns /dev/nvme0n1 -H) Tj
+T*
+() Tj
+T*
+( id-ns identifies a namespace, a logical storage unit exposed by an NVMe controller. /dev/nvme0n1 is) Tj
+T*
+( namespace 1; -H decodes fields. LBA formats define logical block sizes.) Tj
+T*
+( Result / status: Namespace 1 confirmed; LBA format 0 \(512 bytes\) in use; 4096-byte format also supported.) Tj
+T*
+( Reference: man 1 nvme-id-ns) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 7 of 33) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 21 0 R >>
+endobj
+21 0 obj
+<< /Length 830 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: Package integrity and SSD) Tj
+T*
+( discovery) Tj
+T*
+() Tj
+T*
+( Figure 5. Offline package search and printed package URI; required archive was missing.) Tj
+T*
+() Tj
+T*
+( Figure 6. SHA-256 comparison and successful package installation in the live session.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 8 of 33) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 23 0 R >>
+endobj
+23 0 obj
+<< /Length 2712 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.257 Tf 10.569 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 04 / SSD erasure and verification) Tj
+T*
+( 16 Confirm target before SSD format) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( Same lsblk syntax as earlier, but without transport and rotational columns. Confirms model and) Tj
+T*
+( mount status before any destructive operation.) Tj
+T*
+( Result / status: Four old SSD partitions, none showing mounted; HDD now unpartitioned.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+T*
+() Tj
+T*
+( 17 NVMe user-data erase [DESTRUCTIVE]) Tj
+T*
+( sudo nvme format /dev/nvme0n1 --ses=1 --lbaf=0) Tj
+T*
+() Tj
+T*
+( format sends Format NVM to the controller. SES = Secure Erase Settings; 1 requests User Data Erase) Tj
+T*
+( \(not cryptographic erase\). LBAF = Logical Block Address Format; 0 retains the verified 512-byte) Tj
+T*
+( format on this drive.) Tj
+T*
+( Result / status: Controller reported success formatting namespace 1. Not independent forensic certification.) Tj
+T*
+( Reference: man 1 nvme-format) Tj
+T*
+() Tj
+T*
+( 18 Check remaining signatures) Tj
+T*
+( sudo wipefs -n /dev/nvme0n1) Tj
+T*
+( sudo wipefs -n /dev/sda) Tj
+T*
+() Tj
+T*
+( wipefs detects filesystem, RAID and partition-table signatures. -n \(no-act\) prevents writes. Without a) Tj
+T*
+( removal option the command lists recognizable signatures; it is not a scan of every byte.) Tj
+T*
+( Result / status: Both checks returned no signatures; HDD blank result reported by user.) Tj
+T*
+( Reference: man 8 wipefs) Tj
+T*
+() Tj
+T*
+( 19 Refresh kernel partition table) Tj
+T*
+( sudo blockdev --rereadpt /dev/nvme0n1) Tj
+T*
+() Tj
+T*
+( blockdev issues block-device control requests. --rereadpt asks the kernel to reread the on-disk) Tj
+T*
+( partition table, rather than writing a new one.) Tj
+T*
+( Result / status: Old cached Windows partitions disappeared after refresh.) Tj
+T*
+( Reference: man 8 blockdev) Tj
+T*
+() Tj
+T*
+( 20 Review filesystems after erasure) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( FSTYPE reports recognized filesystem signatures, including encrypted containers. Compare the) Tj
+T*
+( device tree before and after partition refresh.) Tj
+T*
+( Result / status: Both internal disks displayed without partitions. USB remained mounted at /cdrom.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 9 of 33) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 25 0 R >>
+endobj
+25 0 obj
+<< /Length 802 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: SSD erasure and verification) Tj
+T*
+() Tj
+T*
+( Figure 7. NVMe format success and blank read-only signature probe.) Tj
+T*
+() Tj
+T*
+( Figure 8. After partition-table refresh, both internal drives display without old partitions.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 10 of 33) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 27 0 R >>
+endobj
+27 0 obj
+<< /Length 3286 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.563 Tf 9.681 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 05 / Installed Ubuntu and clock) Tj
+T*
+( Installer sequence: choose English and English keyboard; accessibility defaults; no internet;) Tj
+T*
+( interactive installation; default applications; skip proprietary drivers; erase disk and install;) Tj
+T*
+( Advanced features > Use LVM and encryption; select the 512.11 GB NVMe only; choose a private) Tj
+T*
+( disk passphrase; create local account; Pacific time zone; verify final summary; install; restart and) Tj
+T*
+( remove USB when prompted. Skip Ubuntu Pro, decline optional telemetry, finish welcome setup.) Tj
+T*
+() Tj
+T*
+( 21 Verify installed storage) Tj
+T*
+( lsblk -e 7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( NAME displays short device names. crypto_LUKS indicates an encrypted container; crypt indicates an) Tj
+T*
+( unlocked mapped device; LVM2_member indicates LVM storage; / is the root mount.) Tj
+T*
+( Result / status: Ubuntu root ext4 inside LVM and LUKS verified. EFI and /boot remain unencrypted. HDD unallocated at) Tj
+T*
+( this point.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+T*
+() Tj
+T*
+( 22 Inspect time settings) Tj
+T*
+( timedatectl) Tj
+T*
+() Tj
+T*
+( Displays local time, UTC \(Coordinated Universal Time\), RTC \(real-time clock\), time zone, NTP service) Tj
+T*
+( and synchronization state. NTP = Network Time Protocol.) Tj
+T*
+( Result / status: Pacific time zone correct but local clock eight hours behind; not synchronized.) Tj
+T*
+( Reference: man 1 timedatectl) Tj
+T*
+() Tj
+T*
+( 23 Disable automatic time temporarily) Tj
+T*
+( sudo timedatectl set-ntp false) Tj
+T*
+() Tj
+T*
+( set-ntp toggles network time synchronization services. false disables synchronization so manual) Tj
+T*
+( time can be set.) Tj
+T*
+( Result / status: NTP subsequently shown inactive.) Tj
+T*
+( Reference: man 1 timedatectl) Tj
+T*
+() Tj
+T*
+( 24 Set local time manually) Tj
+T*
+( sudo timedatectl set-time "2026-12-01 17:12:00") Tj
+T*
+( # Earlier suggested timestamp \(not the executed value\):) Tj
+T*
+( sudo timedatectl set-time "2026-12-01 17:10:00") Tj
+T*
+() Tj
+T*
+( set-time sets the clock; quotes keep date and time together as one argument. Use the actual current) Tj
+T*
+( time, not the historical example. Earlier suggested time was 17:10:00.) Tj
+T*
+( Result / status: Screenshot confirmed 17:12 PST; hardware clock reported UTC.) Tj
+T*
+( Reference: man 1 timedatectl) Tj
+T*
+() Tj
+T*
+( 25 Re-enable automatic time) Tj
+T*
+( sudo timedatectl set-ntp true) Tj
+T*
+() Tj
+T*
+( Enables supported automatic network time services; synchronization requires network access and a) Tj
+T*
+( reachable time source. Run timedatectl again to check actual synchronization.) Tj
+T*
+( Result / status: Initially inactive; later re-enable command was supplied before Wi-Fi connection. Synchronization was) Tj
+T*
+( not independently verified.) Tj
+T*
+( Reference: man 1 timedatectl) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 11 of 33) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 29 0 R >>
+endobj
+29 0 obj
+<< /Length 849 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: Installed Ubuntu and clock) Tj
+T*
+() Tj
+T*
+( Figure 9. Final installer summary: NVMe target and LUKS \(LVM\) encryption.) Tj
+T*
+() Tj
+T*
+( Figure 10. Ubuntu installation complete.) Tj
+T*
+() Tj
+T*
+( Figure 11. Post-installation lsblk confirms LUKS, LVM and root filesystem.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 12 of 33) Tj ET
+endstream
+endobj
+30 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 31 0 R >>
+endobj
+31 0 obj
+<< /Length 2900 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.571 Tf 10.971 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 06 / Partitioning and encrypted storage) Tj
+T*
+( 26 Identify physical drive models) Tj
+T*
+( lsblk -d -o NAME,SIZE,MODEL,TRAN) Tj
+T*
+() Tj
+T*
+( -d \(nodeps\) omits dependent devices such as partitions. Without -e 7, loop devices can still appear.) Tj
+T*
+( NAME, SIZE, MODEL and TRAN identify disks and their interfaces.) Tj
+T*
+( Result / status: Seagate sda \(931.5 GiB\) and WD nvme0n1 \(476.9 GiB\) verified.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+T*
+() Tj
+T*
+( 27 Create GPT and partition [DESTRUCTIVE]) Tj
+T*
+( sudo parted --script /dev/sda mklabel gpt mkpart primary 1MiB 100%) Tj
+T*
+() Tj
+T*
+( parted edits partition tables. --script runs non-interactively. mklabel gpt replaces the table with GUID) Tj
+T*
+( Partition Table; mkpart creates a named partition \(primary on GPT\) from 1 MiB to the end. The) Tj
+T*
+( starting offset supports alignment.) Tj
+T*
+( Result / status: sda1 created; checked using lsblk. No filesystem yet.) Tj
+T*
+( Reference: man 8 parted; GNU Parted manual) Tj
+T*
+() Tj
+T*
+( 28 Initialize LUKS2 [DESTRUCTIVE]) Tj
+T*
+( sudo cryptsetup luksFormat --type luks2 /dev/sda1) Tj
+T*
+() Tj
+T*
+( cryptsetup manages encrypted block devices. luksFormat writes the LUKS header and creates key) Tj
+T*
+( material protected by the supplied passphrase; --type luks2 selects version 2. LUKS = Linux Unified) Tj
+T*
+( Key Setup.) Tj
+T*
+( Result / status: Lowercase yes aborted; uppercase YES followed by passphrase and confirmation succeeded.) Tj
+T*
+( Reference: man 8 cryptsetup; man 8 cryptsetup-luksFormat) Tj
+T*
+() Tj
+T*
+( 29 Unlock the HDD) Tj
+T*
+( sudo cryptsetup open /dev/sda1 lab_storage) Tj
+T*
+() Tj
+T*
+( open unlocks the LUKS partition using its passphrase and creates /dev/mapper/lab_storage. Reads) Tj
+T*
+( and writes through the mapper are transparently decrypted/encrypted.) Tj
+T*
+( Result / status: lsblk displayed crypto_LUKS and lab_storage \(crypt\).) Tj
+T*
+( Reference: man 8 cryptsetup; man 8 cryptsetup-open) Tj
+T*
+() Tj
+T*
+( 30 Create ext4 filesystem [DESTRUCTIVE]) Tj
+T*
+( sudo mkfs.ext4 -L A1G-LAB /dev/mapper/lab_storage) Tj
+T*
+() Tj
+T*
+( mkfs = make filesystem; ext4 = fourth extended filesystem. -L assigns a label. Targets the unlocked) Tj
+T*
+( mapper, not the raw encrypted partition. Creates filesystem metadata, inodes, superblocks and) Tj
+T*
+( journal.) Tj
+T*
+( Result / status: Completed without visible errors; block size 4096 bytes.) Tj
+T*
+( Reference: man 8 mkfs.ext4; man 8 mke2fs) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 13 of 33) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 33 0 R >>
+endobj
+33 0 obj
+<< /Length 776 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: Partitioning and encrypted) Tj
+T*
+( storage) Tj
+T*
+() Tj
+T*
+( Figure 12. GPT partition sda1 confirmed before encryption.) Tj
+T*
+() Tj
+T*
+( Figure 13. Encrypted lab_storage mapper opened successfully.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 14 of 33) Tj ET
+endstream
+endobj
+34 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 35 0 R >>
+endobj
+35 0 obj
+<< /Length 2516 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.692 Tf 9.846 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 07 / Mounts and access control) Tj
+T*
+( 31 Create mount directory) Tj
+T*
+( sudo mkdir -p /mnt/lab) Tj
+T*
+() Tj
+T*
+( mkdir makes directories; -p creates missing parent directories and tolerates existing directories.) Tj
+T*
+( /mnt/lab is the chosen access point for the lab HDD.) Tj
+T*
+( Result / status: Mount directory created.) Tj
+T*
+( Reference: man 1 mkdir) Tj
+T*
+() Tj
+T*
+( 32 Attach encrypted filesystem) Tj
+T*
+( sudo mount /dev/mapper/lab_storage /mnt/lab) Tj
+T*
+() Tj
+T*
+( mount attaches a filesystem to a directory in the Linux directory tree. Source is the unlocked) Tj
+T*
+( mapper, target is the mount point.) Tj
+T*
+( Result / status: Lab filesystem mounted.) Tj
+T*
+( Reference: man 8 mount) Tj
+T*
+() Tj
+T*
+( 33 Measure free disk space) Tj
+T*
+( df -h /mnt/lab) Tj
+T*
+() Tj
+T*
+( df = disk free. -h gives human-readable powers-of-1024 sizes. Reports total, used, available, use) Tj
+T*
+( percentage and mount point for the filesystem containing the specified path.) Tj
+T*
+( Result / status: 916 GiB filesystem, 870 GiB available. Difference reflects metadata and reserved space, not missing) Tj
+T*
+( hardware capacity.) Tj
+T*
+( Reference: man 1 df) Tj
+T*
+() Tj
+T*
+( 34 Change directory ownership) Tj
+T*
+( sudo chown zer0:zer0 /mnt/lab) Tj
+T*
+() Tj
+T*
+( chown = change owner; user:group sets both ownership fields. Applied to the mounted filesystem) Tj
+T*
+( root, not every file recursively \(no -R\).) Tj
+T*
+( Result / status: Owner and group set to zer0.) Tj
+T*
+( Reference: man 1 chown) Tj
+T*
+() Tj
+T*
+( 35 Limit directory permissions) Tj
+T*
+( sudo chmod 700 /mnt/lab) Tj
+T*
+( ls -ld /mnt/lab) Tj
+T*
+( la -ld /mnt/lab) Tj
+T*
+() Tj
+T*
+( chmod = change mode. Octal 7 grants owner read \(4\), write \(2\) and execute/search \(1\); zeros deny) Tj
+T*
+( group/others. Root and privileged processes can still access. ls -l is long format; -d lists the directory) Tj
+T*
+( itself.) Tj
+T*
+( Result / status: Actual screenshot used la alias and confirmed drwx------, zer0:zer0.) Tj
+T*
+( Reference: man 1 chmod; man 1 ls; man 1 bash \(aliases\)) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 15 of 33) Tj ET
+endstream
+endobj
+36 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 37 0 R >>
+endobj
+37 0 obj
+<< /Length 746 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: Mounts and access control) Tj
+T*
+() Tj
+T*
+( Figure 14. Mount at /mnt/lab and 870 GiB available.) Tj
+T*
+() Tj
+T*
+( Figure 15. Owner/group zer0 and drwx------ permissions.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 16 of 33) Tj ET
+endstream
+endobj
+38 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 39 0 R >>
+endobj
+39 0 obj
+<< /Length 3113 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.654 Tf 11.077 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 08 / Persistent storage configuration) Tj
+T*
+( 36 Read volume identifiers) Tj
+T*
+( sudo blkid /dev/sda1 /dev/mapper/lab_storage) Tj
+T*
+() Tj
+T*
+( blkid = block identification. Reports metadata such as UUID \(Universally Unique Identifier\), TYPE,) Tj
+T*
+( LABEL and PARTUUID. LUKS UUID identifies the encrypted partition; ext4 UUID identifies its inner) Tj
+T*
+( filesystem. They are different.) Tj
+T*
+( Result / status: Both IDs obtained; label A1G-LAB confirmed. Unique IDs omitted here.) Tj
+T*
+( Reference: man 8 blkid) Tj
+T*
+() Tj
+T*
+( 37 Back up configuration) Tj
+T*
+( sudo cp -a /etc/crypttab /etc/crypttab.bak) Tj
+T*
+( sudo cp -a /etc/fstab /etc/fstab.bak) Tj
+T*
+() Tj
+T*
+( cp copies source to destination; -a \(archive\) preserves file attributes as supported. /etc holds system) Tj
+T*
+( configuration. .bak is a chosen backup suffix, not a special file type.) Tj
+T*
+( Result / status: Both backups created; first fstab attempt had /ect typo and failed.) Tj
+T*
+( Reference: man 1 cp) Tj
+T*
+() Tj
+T*
+( 38 Review current configuration) Tj
+T*
+( sudo cat /etc/crypttab /etc/fstab) Tj
+T*
+() Tj
+T*
+( cat = concatenate; prints the files in order. sudo permits reading protected configuration. Existing) Tj
+T*
+( root, boot, EFI and swap entries were reviewed before edits.) Tj
+T*
+( Result / status: Original SSD entry and filesystem configuration observed.) Tj
+T*
+( Reference: man 1 cat; man 5 crypttab; man 5 fstab) Tj
+T*
+() Tj
+T*
+( 39 Edit encrypted-device table) Tj
+T*
+( sudo nano /etc/crypttab) Tj
+T*
+( # Add to crypttab in Nano \(not a shell command\):) Tj
+T*
+( lab_storage UUID=<LUKS-UUID> none luks,nofail) Tj
+T*
+() Tj
+T*
+( nano is a terminal text editor. Added the following configuration line \(not a shell command\):) Tj
+T*
+( lab_storage UUID=<LUKS-UUID> none luks,nofail. Fields: mapping name, encrypted device ID, no) Tj
+T*
+( key file, encryption type and nonessential boot behavior.) Tj
+T*
+( Result / status: Original SSD entry retained; saved with Ctrl+O, Enter, Ctrl+X.) Tj
+T*
+( Reference: man 1 nano; man 5 crypttab \(systemd implementation\)) Tj
+T*
+() Tj
+T*
+( 40 Edit filesystem table) Tj
+T*
+( sudo nano /etc/fstab) Tj
+T*
+( # Add to fstab in Nano \(not a shell command\):) Tj
+T*
+( /dev/mapper/lab_storage /mnt/lab ext4 defaults,nofail 0 2) Tj
+T*
+() Tj
+T*
+( Added: /dev/mapper/lab_storage /mnt/lab ext4 defaults,nofail 0 2. Fields: source, target, filesystem,) Tj
+T*
+( mount options, dump flag \(0\), fsck order \(2\). nofail allows boot to continue if the secondary mount) Tj
+T*
+( fails.) Tj
+T*
+( Result / status: Entry saved; existing OS entries retained.) Tj
+T*
+( Reference: man 1 nano; man 5 fstab; man 5 systemd.mount) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 17 of 33) Tj ET
+endstream
+endobj
+40 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 41 0 R >>
+endobj
+41 0 obj
+<< /Length 2285 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.036 Tf 10.286 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 09 / Validation and reboot) Tj
+T*
+( 41 Reload service configuration) Tj
+T*
+( sudo systemctl daemon-reload) Tj
+T*
+() Tj
+T*
+( systemctl manages systemd. daemon-reload rereads unit files and reruns generators, including) Tj
+T*
+( those for fstab and crypttab. It does not itself mount or restart every service.) Tj
+T*
+( Result / status: Returned without visible errors.) Tj
+T*
+( Reference: man 1 systemctl) Tj
+T*
+() Tj
+T*
+( 42 Verify filesystem table) Tj
+T*
+( sudo findmnt --verify --verbose) Tj
+T*
+() Tj
+T*
+( findmnt locates mounted filesystems. --verify checks fstab for consistency and usability; --verbose) Tj
+T*
+( displays detailed diagnostics.) Tj
+T*
+( Result / status: 0 parse errors, 0 errors, 1 warning about regular-file swap. Verify swap separately if needed.) Tj
+T*
+( Reference: man 8 findmnt) Tj
+T*
+() Tj
+T*
+( 43 Test mounting from fstab) Tj
+T*
+( sudo umount /mnt/lab) Tj
+T*
+( sudo mount /mnt/lab) Tj
+T*
+( findmnt /mnt/lab) Tj
+T*
+() Tj
+T*
+( umount detaches the filesystem \(not the encryption mapper\); mount with only the target uses fstab) Tj
+T*
+( to find the source and options; findmnt displays source, target, filesystem and mount flags. rw) Tj
+T*
+( means read/write; relatime reduces access-time writes.) Tj
+T*
+( Result / status: Manual remount passed; later reboot verification confirmed persistent mounting.) Tj
+T*
+( Reference: man 8 umount; man 8 mount; man 8 findmnt) Tj
+T*
+() Tj
+T*
+( 44 Restart system) Tj
+T*
+( sudo reboot) Tj
+T*
+() Tj
+T*
+( Requests an orderly reboot via the system service manager. Close work first. Startup may request) Tj
+T*
+( separate SSD and HDD passphrases; if lab storage fails, nofail is intended to let Ubuntu continue.) Tj
+T*
+( Result / status: Reboot completed; subsequent findmnt confirmed automatic lab mount.) Tj
+T*
+( Reference: man 8 reboot; man 1 systemctl) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 18 of 33) Tj ET
+endstream
+endobj
+42 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 43 0 R >>
+endobj
+43 0 obj
+<< /Length 771 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: configuration validation) Tj
+T*
+() Tj
+T*
+( Figure 16. Filesystem table check: zero errors; one swap-file warning.) Tj
+T*
+() Tj
+T*
+( Figure 17. After reboot, /mnt/lab is still mounted read/write.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 19 of 33) Tj ET
+endstream
+endobj
+44 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 45 0 R >>
+endobj
+45 0 obj
+<< /Length 2322 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.257 Tf 10.569 TL 36 706 Td
+(PART I / CHRONOLOGICAL COMMAND LOG) Tj
+T*
+() Tj
+T*
+( 10 / Firewall, updates and GPU) Tj
+T*
+( 45 Verify automatic mount) Tj
+T*
+( findmnt /mnt/lab) Tj
+T*
+() Tj
+T*
+( Checks the active mount table; /mnt/lab resolved to /dev/mapper/lab_storage, ext4, rw,relatime.) Tj
+T*
+( Result / status: Passed after reboot.) Tj
+T*
+( Reference: man 8 findmnt) Tj
+T*
+() Tj
+T*
+( 46 Check firewall baseline) Tj
+T*
+( sudo ufw status verbose) Tj
+T*
+() Tj
+T*
+( UFW = Uncomplicated Firewall. status reports whether rules are enabled; verbose expands policy) Tj
+T*
+( and logging details.) Tj
+T*
+( Result / status: Initially inactive.) Tj
+T*
+( Reference: man 8 ufw) Tj
+T*
+() Tj
+T*
+( 47 Set inbound policy) Tj
+T*
+( sudo ufw default deny incoming) Tj
+T*
+() Tj
+T*
+( Sets the default policy for incoming traffic to deny unless a rule allows it. Established reply traffic is) Tj
+T*
+( not generally blocked.) Tj
+T*
+( Result / status: Default changed to deny.) Tj
+T*
+( Reference: man 8 ufw) Tj
+T*
+() Tj
+T*
+( 48 Set outbound policy) Tj
+T*
+( sudo ufw default allow outgoing) Tj
+T*
+() Tj
+T*
+( Allows outbound traffic unless explicitly restricted; does not stop all data exfiltration or isolate virtual) Tj
+T*
+( networks.) Tj
+T*
+( Result / status: Default changed to allow.) Tj
+T*
+( Reference: man 8 ufw) Tj
+T*
+() Tj
+T*
+( 49 Activate and verify firewall) Tj
+T*
+( sudo ufw enable) Tj
+T*
+( sudo ufw status verbose) Tj
+T*
+() Tj
+T*
+( enable activates UFW and enables startup persistence. status verbose confirms policy and logging.) Tj
+T*
+( Result / status: Active; low logging; routed traffic disabled as reported.) Tj
+T*
+( Reference: man 8 ufw) Tj
+T*
+() Tj
+T*
+( 50 Enable network time) Tj
+T*
+( sudo timedatectl set-ntp true) Tj
+T*
+() Tj
+T*
+( Re-enables network time service; connect to trusted Wi-Fi after the firewall is enabled.) Tj
+T*
+( Result / status: Wi-Fi connected; final NTP sync not verified.) Tj
+T*
+( Reference: man 1 timedatectl) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 20 of 33) Tj ET
+endstream
+endobj
+46 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 47 0 R >>
+endobj
+47 0 obj
+<< /Length 2822 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.411 Tf 10.766 TL 36 706 Td
+(51 Refresh package indexes) Tj
+T*
+( sudo apt update) Tj
+T*
+() Tj
+T*
+( Downloads current repository metadata and validates signed indexes. Does not itself upgrade) Tj
+T*
+( installed packages.) Tj
+T*
+( Result / status: Updates proceeded; individual index results not retained.) Tj
+T*
+( Reference: man 8 apt) Tj
+T*
+() Tj
+T*
+( 52 Install package upgrades) Tj
+T*
+( sudo apt upgrade) Tj
+T*
+() Tj
+T*
+( Installs eligible upgrades; dependencies may be added but installed packages are not removed by) Tj
+T*
+( apt upgrade. Y confirms when prompted. Kernel post-install scripts regenerated initramfs and GRUB.) Tj
+T*
+( Result / status: New kernel installed; no visible fatal errors.) Tj
+T*
+( Reference: man 8 apt) Tj
+T*
+() Tj
+T*
+( 53 Restart and identify running kernel) Tj
+T*
+( sudo reboot) Tj
+T*
+( uname -r) Tj
+T*
+() Tj
+T*
+( reboot restarts the computer; uname reports system information; -r prints the running kernel) Tj
+T*
+( release.) Tj
+T*
+( Result / status: 7.0.0-44-generic verified.) Tj
+T*
+( Reference: man 8 reboot; man 1 uname) Tj
+T*
+() Tj
+T*
+( 54 Discover supported GPU drivers) Tj
+T*
+( ubuntu-drivers devices) Tj
+T*
+() Tj
+T*
+( Lists detected hardware and available driver packages, including the distro-recommended option.) Tj
+T*
+( Result / status: RTX 2060 Mobile; nvidia-driver-595-open recommended. Deprecation warnings did not prevent) Tj
+T*
+( detection.) Tj
+T*
+( Reference: Ubuntu NVIDIA driver documentation; ubuntu-drivers --help) Tj
+T*
+() Tj
+T*
+( 55 Install recommended driver) Tj
+T*
+( sudo ubuntu-drivers install) Tj
+T*
+() Tj
+T*
+( Installs the automatically selected graphics driver and dependencies through Ubuntu packaging.) Tj
+T*
+( May require Secure Boot/MOK enrollment depending on configuration.) Tj
+T*
+( Result / status: 595-open installed; initramfs and GRUB updated.) Tj
+T*
+( Reference: Ubuntu NVIDIA driver documentation; ubuntu-drivers --help) Tj
+T*
+() Tj
+T*
+( 56 Reboot and verify GPU) Tj
+T*
+( sudo reboot) Tj
+T*
+( nvidia-smi) Tj
+T*
+() Tj
+T*
+( NVIDIA System Management Interface queries the installed driver and GPU. Reports GPU name,) Tj
+T*
+( temperature, VRAM, power, utilization and processes. CUDA version denotes driver compatibility, not) Tj
+T*
+( proof that the CUDA toolkit is installed.) Tj
+T*
+( Result / status: 595.99.02; 6144 MiB; 47 C; 4% utilization; CUDA 13.2. Xorg and GNOME Shell using GPU.) Tj
+T*
+( Reference: NVIDIA nvidia-smi documentation; nvidia-smi --help) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 21 of 33) Tj ET
+endstream
+endobj
+48 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 49 0 R >>
+endobj
+49 0 obj
+<< /Length 770 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: network and software baseline) Tj
+T*
+() Tj
+T*
+( Figure 18. UFW activated; default incoming deny and outgoing allow.) Tj
+T*
+() Tj
+T*
+( Figure 19. Package upgrade generated new kernel boot files.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 22 of 33) Tj ET
+endstream
+endobj
+50 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 51 0 R >>
+endobj
+51 0 obj
+<< /Length 780 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 9.500 Tf 12.160 TL 36 706 Td
+(FIELD EVIDENCE / CROPPED ORIGINAL PHOTOGRAPHS) Tj
+T*
+() Tj
+T*
+( Evidence: GPU installation) Tj
+T*
+() Tj
+T*
+( Figure 20. RTX 2060 Mobile driver detection; 595-open recommended.) Tj
+T*
+() Tj
+T*
+( Figure 21. nvidia-smi verifies the installed NVIDIA driver, temperature and memory.) Tj
+T*
+() Tj
+T*
+([Photographs omitted in this text edition; captions retained.]) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 23 of 33) Tj ET
+endstream
+endobj
+52 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 53 0 R >>
+endobj
+53 0 obj
+<< /Length 2708 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.491 Tf 10.868 TL 36 706 Td
+(PART I / INCIDENT LOG) Tj
+T*
+() Tj
+T*
+( Troubleshooting and safety decisions) Tj
+T*
+( The build was iterative. Failed commands are deliberately included as a learning record; do not) Tj
+T*
+( execute them to reproduce the installation. The screenshots sometimes show an incorrect attempt) Tj
+T*
+( followed by the successful correction.) Tj
+T*
+( lskblk -e 7 -o path,size,model,tran,rota,type,mountpoints) Tj
+T*
+() Tj
+T*
+( Executable was misspelled. Use lsblk and the documented output columns.) Tj
+T*
+( sudo shred -v -n 1 dev/sda) Tj
+T*
+() Tj
+T*
+( Missing initial slash; relative path did not exist. Correct absolute path /dev/sda is destructive.) Tj
+T*
+( sudo id-ctrl /dev/nvme0 -H) Tj
+T*
+() Tj
+T*
+( id-ctrl is a subcommand of nvme, not a standalone command.) Tj
+T*
+( sudo nvme id-ctrl /dev/nvme0 -H) Tj
+T*
+() Tj
+T*
+( Initially failed because nvme-cli was not installed. Later succeeded after verified offline installation.) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TYP,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( TYP is not a recognized column; TYPE is correct.) Tj
+T*
+( lsblk -e -7 -o PATH,SIZE,MODEL,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( Mistyped exclusion argument displayed loop devices. Use -e 7.) Tj
+T*
+( timedatel) Tj
+T*
+( timedate1) Tj
+T*
+() Tj
+T*
+( Neither is timedatectl; ctl is short for control.) Tj
+T*
+( sudo cp -a /ect/fstab /ect/fstab.bak) Tj
+T*
+() Tj
+T*
+( Wrong directory spelling. /etc is correct.) Tj
+T*
+( yes) Tj
+T*
+() Tj
+T*
+( Lowercase confirmation aborted cryptsetup. It required uppercase YES; this is an interactive) Tj
+T*
+( response, not a shell command.) Tj
+T*
+( Other observed warnings: a browser blocked an insecure HTTP package download, so HTTPS was) Tj
+T*
+( used instead; findmnt reported a warning about a regular swap file but zero errors; GRUB os-prober) Tj
+T*
+( was disabled \(expected in this single-OS setup\); ubuntu-drivers printed udevadm hwdb deprecation) Tj
+T*
+( messages. None of these prove all future boots or all hardware functions will work.) Tj
+T*
+() Tj
+T*
+( Safety boundary: an overwrite and controller-reported format plus absent signatures) Tj
+T*
+( demonstrate practical preparation, not independently certified sanitization.) Tj
+T*
+( Encryption does not protect data while unlocked. Keep recovery backups before) Tj
+T*
+( storing valuable lab data.) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 24 of 33) Tj ET
+endstream
+endobj
+54 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 55 0 R >>
+endobj
+55 0 obj
+<< /Length 2428 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.824 Tf 11.294 TL 36 706 Td
+(PART II / ALPHABETICAL CLI REFERENCE) Tj
+T*
+() Tj
+T*
+( Command dictionary) Tj
+T*
+( Lookup by command or term. man 1 = user tools; man 5 = configuration formats; man 8 =) Tj
+T*
+( administration. The references are local manual entries or official documentation; local availability) Tj
+T*
+( depends on the installed package. The examples in Part I supply complete syntax.) Tj
+T*
+() Tj
+T*
+( apt) Tj
+T*
+( High-level interactive APT package manager. update refreshes indexes; upgrade installs eligible) Tj
+T*
+( updates.) Tj
+T*
+( Reference: man 8 apt) Tj
+T*
+() Tj
+T*
+( apt-cache) Tj
+T*
+( Queries APT package metadata. show = display a package record; package=version selects a) Tj
+T*
+( release.) Tj
+T*
+( Reference: man 8 apt-cache) Tj
+T*
+() Tj
+T*
+( apt-get) Tj
+T*
+( Installs or manages packages and dependencies. --no-download = offline only; --print-uris = show) Tj
+T*
+( download locations; --yes = assume yes.) Tj
+T*
+( Reference: man 8 apt-get) Tj
+T*
+() Tj
+T*
+( blkid) Tj
+T*
+( Identifies block-device signatures, UUIDs and labels.) Tj
+T*
+( Reference: man 8 blkid) Tj
+T*
+() Tj
+T*
+( blockdev) Tj
+T*
+( Issues block-device control requests. --rereadpt = refresh kernel partition information.) Tj
+T*
+( Reference: man 8 blockdev) Tj
+T*
+() Tj
+T*
+( cat) Tj
+T*
+( Concatenates files and writes their content to standard output.) Tj
+T*
+( Reference: man 1 cat) Tj
+T*
+() Tj
+T*
+( chmod) Tj
+T*
+( Changes access mode bits; 700 = owner rwx, no group or other access.) Tj
+T*
+( Reference: man 1 chmod) Tj
+T*
+() Tj
+T*
+( chown) Tj
+T*
+( Changes owner and optionally group; user:group names both.) Tj
+T*
+( Reference: man 1 chown) Tj
+T*
+() Tj
+T*
+( Configuration vocabulary) Tj
+T*
+( crypttab = encryption mapping definitions; fstab = filesystem table; UUID = universal identifier;) Tj
+T*
+( nofail = nonessential boot dependency.) Tj
+T*
+( Reference: man 5 crypttab; man 5 fstab; man 5 systemd.mount) Tj
+T*
+() Tj
+T*
+( cp) Tj
+T*
+( Copies files; -a preserves attributes and copies recursively when applicable.) Tj
+T*
+( Reference: man 1 cp) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 25 of 33) Tj ET
+endstream
+endobj
+56 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 57 0 R >>
+endobj
+57 0 obj
+<< /Length 2473 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.108 Tf 10.378 TL 36 706 Td
+(cryptsetup) Tj
+T*
+( Manages LUKS/dm-crypt. luksFormat initializes encryption; open creates a decrypted mapping.) Tj
+T*
+( --type luks2 selects LUKS version 2.) Tj
+T*
+( Reference: man 8 cryptsetup; man 8 cryptsetup-luksFormat; man 8 cryptsetup-open) Tj
+T*
+() Tj
+T*
+( Device vocabulary) Tj
+T*
+( /dev/sda = whole SATA disk; sda1 = first partition; nvme0 = controller; nvme0n1 = namespace;) Tj
+T*
+( /dev/mapper = mapped devices; /mnt = conventional mount directory.) Tj
+T*
+( Reference: man 8 lsblk; man 8 cryptsetup; man 7 hier) Tj
+T*
+() Tj
+T*
+( df) Tj
+T*
+( Reports filesystem usage. -h = human-readable sizes.) Tj
+T*
+( Reference: man 1 df) Tj
+T*
+() Tj
+T*
+( dpkg) Tj
+T*
+( Installs and manages Debian archives. -i = install.) Tj
+T*
+( Reference: man 1 dpkg) Tj
+T*
+() Tj
+T*
+( find) Tj
+T*
+( Searches directory trees. -iname = case-insensitive filename pattern.) Tj
+T*
+( Reference: man 1 find) Tj
+T*
+() Tj
+T*
+( findmnt) Tj
+T*
+( Reports mounted filesystems or verifies fstab. --verify --verbose = detailed validation.) Tj
+T*
+( Reference: man 8 findmnt) Tj
+T*
+() Tj
+T*
+( Get-CimInstance) Tj
+T*
+( PowerShell cmdlet for querying Common Information Model objects; class identifies the data) Tj
+T*
+( requested.) Tj
+T*
+( Reference: Get-Help Get-CimInstance; Microsoft Learn) Tj
+T*
+() Tj
+T*
+( Get-PhysicalDisk) Tj
+T*
+( PowerShell storage cmdlet for physical disk objects and their properties.) Tj
+T*
+( Reference: Get-Help Get-PhysicalDisk; Microsoft Learn) Tj
+T*
+() Tj
+T*
+( grep) Tj
+T*
+( Prints lines matching a pattern, such as SHA256.) Tj
+T*
+( Reference: man 1 grep) Tj
+T*
+() Tj
+T*
+( ls / la) Tj
+T*
+( ls lists files; -l = long format; -d = directory itself. la is commonly an Ubuntu shell alias for ls -A, not a) Tj
+T*
+( portable executable.) Tj
+T*
+( Reference: man 1 ls; man 1 bash) Tj
+T*
+() Tj
+T*
+( lsblk) Tj
+T*
+( Lists block devices. -d = no dependencies; -e 7 = exclude loop devices; -o = output columns.) Tj
+T*
+( Reference: man 8 lsblk) Tj
+T*
+() Tj
+T*
+( man) Tj
+T*
+( Manual page reader; man 8 lsblk opens the administration manual.) Tj
+T*
+( Reference: man 1 man) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 26 of 33) Tj ET
+endstream
+endobj
+58 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 59 0 R >>
+endobj
+59 0 obj
+<< /Length 2521 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.571 Tf 10.971 TL 36 706 Td
+(Manual lookup) Tj
+T*
+( man 8 lsblk opens the section 8 manual; man -k searches descriptions; command --help often prints) Tj
+T*
+( short usage. These are reference examples, not additional executed lab commands.) Tj
+T*
+( Reference: man 1 man; Get-Help in PowerShell) Tj
+T*
+() Tj
+T*
+( mkdir) Tj
+T*
+( Makes directories. -p = create needed parents.) Tj
+T*
+( Reference: man 1 mkdir) Tj
+T*
+() Tj
+T*
+( mkfs.ext4) Tj
+T*
+( Creates ext4 filesystem structures. -L = label. Destructive on a populated volume.) Tj
+T*
+( Reference: man 8 mke2fs; man 8 mkfs.ext4) Tj
+T*
+() Tj
+T*
+( mount) Tj
+T*
+( Attaches a filesystem to the directory tree. A target-only invocation can resolve its source from) Tj
+T*
+( fstab.) Tj
+T*
+( Reference: man 8 mount) Tj
+T*
+() Tj
+T*
+( msinfo32) Tj
+T*
+( Windows System Information launcher.) Tj
+T*
+( Reference: Microsoft Learn: msinfo32) Tj
+T*
+() Tj
+T*
+( nano) Tj
+T*
+( Terminal editor; Ctrl+O writes, Enter confirms filename, Ctrl+X exits.) Tj
+T*
+( Reference: man 1 nano) Tj
+T*
+() Tj
+T*
+( nvidia-smi) Tj
+T*
+( NVIDIA System Management Interface; query GPU telemetry and driver compatibility.) Tj
+T*
+( Reference: nvidia-smi --help; https://docs.nvidia.com/deploy/nvidia-smi/) Tj
+T*
+() Tj
+T*
+( nvme) Tj
+T*
+( NVMe utility. id-ctrl = identify controller; id-ns = identify namespace; format = controller formatting.) Tj
+T*
+( -H decodes capabilities; --ses=1 requests user-data erase; --lbaf=0 selects format index 0.) Tj
+T*
+( Reference: man 1 nvme; man 1 nvme-id-ctrl; man 1 nvme-id-ns; man 1 nvme-format) Tj
+T*
+() Tj
+T*
+( parted) Tj
+T*
+( Partition manager. mklabel gpt replaces table; mkpart creates partition; --script avoids interactive) Tj
+T*
+( prompts.) Tj
+T*
+( Reference: man 8 parted) Tj
+T*
+() Tj
+T*
+( reboot) Tj
+T*
+( Orders a system restart.) Tj
+T*
+( Reference: man 8 reboot; man 1 systemctl) Tj
+T*
+() Tj
+T*
+( Select-Object) Tj
+T*
+( PowerShell cmdlet that selects named object properties.) Tj
+T*
+( Reference: Get-Help Select-Object; Microsoft Learn) Tj
+T*
+() Tj
+T*
+( sha256sum) Tj
+T*
+( Computes or checks SHA-256 file hashes. Integrity, not encryption.) Tj
+T*
+( Reference: man 1 sha256sum) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 27 of 33) Tj ET
+endstream
+endobj
+60 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 61 0 R >>
+endobj
+61 0 obj
+<< /Length 2100 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.824 Tf 11.294 TL 36 706 Td
+(Shell syntax) Tj
+T*
+( | pipe; * wildcard; ~ home; / absolute path; quotes group or protect text; 2> redirects stderr;) Tj
+T*
+( /dev/null discards output; -- introduces long options in many commands.) Tj
+T*
+( Reference: man 1 bash) Tj
+T*
+() Tj
+T*
+( shred) Tj
+T*
+( Overwrites accessible file or device data. -v = verbose; -n 1 = one pass.) Tj
+T*
+( Reference: man 1 shred) Tj
+T*
+() Tj
+T*
+( sudo) Tj
+T*
+( Runs a command under another user identity, normally root, subject to policy. Commonly expanded) Tj
+T*
+( as superuser do.) Tj
+T*
+( Reference: man 8 sudo) Tj
+T*
+() Tj
+T*
+( systemctl) Tj
+T*
+( Controls systemd services and units. daemon-reload reloads manager configuration.) Tj
+T*
+( Reference: man 1 systemctl) Tj
+T*
+() Tj
+T*
+( timedatectl) Tj
+T*
+( Displays or changes time, zone and synchronization. set-ntp true/false toggles service; set-time sets) Tj
+T*
+( clock.) Tj
+T*
+( Reference: man 1 timedatectl) Tj
+T*
+() Tj
+T*
+( ubuntu-drivers) Tj
+T*
+( Ubuntu hardware driver selection utility; devices lists candidates, install selects recommended) Tj
+T*
+( drivers.) Tj
+T*
+( Reference: ubuntu-drivers --help; Canonical NVIDIA driver installation guide) Tj
+T*
+() Tj
+T*
+( ufw) Tj
+T*
+( Uncomplicated Firewall; default deny incoming, default allow outgoing, enable, status verbose.) Tj
+T*
+( Reference: man 8 ufw) Tj
+T*
+() Tj
+T*
+( umount) Tj
+T*
+( Detaches a mounted filesystem. Does not close LUKS mapping.) Tj
+T*
+( Reference: man 8 umount) Tj
+T*
+() Tj
+T*
+( uname) Tj
+T*
+( UNIX name; -r prints kernel release.) Tj
+T*
+( Reference: man 1 uname) Tj
+T*
+() Tj
+T*
+( wipefs) Tj
+T*
+( Lists or removes filesystem/partition signatures. -n = no action \(no writes\).) Tj
+T*
+( Reference: man 8 wipefs) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 28 of 33) Tj ET
+endstream
+endobj
+62 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 63 0 R >>
+endobj
+63 0 obj
+<< /Length 2236 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.692 Tf 9.846 TL 36 706 Td
+(PART II / DOCUMENTATION) Tj
+T*
+() Tj
+T*
+( Official reference library) Tj
+T*
+( Ubuntu Noble manual pages \(all Linux commands above\)) Tj
+T*
+( https://manpages.ubuntu.com/manpages/noble/) Tj
+T*
+() Tj
+T*
+( Ubuntu encrypted LVM) Tj
+T*
+( https://documentation.ubuntu.com/security/security-features/storage/encrypted-lvm/) Tj
+T*
+() Tj
+T*
+( Ubuntu Desktop installation and configuration) Tj
+T*
+( https://documentation.ubuntu.com/desktop/en/latest/) Tj
+T*
+() Tj
+T*
+( Ubuntu 24.04 LTS release notes) Tj
+T*
+( https://documentation.ubuntu.com/release-notes/24.04/) Tj
+T*
+() Tj
+T*
+( GNU Coreutils command reference) Tj
+T*
+( https://www.gnu.org/software/coreutils/manual/coreutils.html) Tj
+T*
+() Tj
+T*
+( GNU Parted manual) Tj
+T*
+( https://www.gnu.org/software/parted/manual/parted.html) Tj
+T*
+() Tj
+T*
+( NVMe secure erase settings) Tj
+T*
+( https://manpages.ubuntu.com/manpages/noble/man2/nvme_cmd_format_ses.2.html) Tj
+T*
+() Tj
+T*
+( systemd crypttab reference) Tj
+T*
+( https://www.freedesktop.org/software/systemd/man/255/crypttab.html) Tj
+T*
+() Tj
+T*
+( Ubuntu NVIDIA driver installation) Tj
+T*
+( https://documentation.ubuntu.com/server/how-to/graphics/install-nvidia-drivers/) Tj
+T*
+() Tj
+T*
+( NVIDIA SMI reference) Tj
+T*
+( https://docs.nvidia.com/deploy/nvidia-smi/) Tj
+T*
+() Tj
+T*
+( Microsoft PowerShell reference) Tj
+T*
+( https://learn.microsoft.com/en-us/powershell/) Tj
+T*
+() Tj
+T*
+( Windows System Information) Tj
+T*
+( https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/msinfo32) Tj
+T*
+( References describe command semantics. The workstation versions and results come from the supplied session) Tj
+T*
+( evidence, not assumptions about the latest software. The offline package version was specific to the live image; use) Tj
+T*
+( the package version and trusted metadata on your own image.) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 29 of 33) Tj ET
+endstream
+endobj
+64 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 65 0 R >>
+endobj
+65 0 obj
+<< /Length 3495 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.654 Tf 11.077 TL 36 706 Td
+(PART III / PRACTICAL WALKTHROUGH) Tj
+T*
+() Tj
+T*
+( Step-by-step: reproduce the build) Tj
+T*
+( Read each step before typing. Do not run the entire guide as a script. Stop on an) Tj
+T*
+( unexpected result, especially before erasure, partitioning or filesystem creation.) Tj
+T*
+( Record your own identifiers and substitute your own username, passphrases and) Tj
+T*
+( current time. Back up files, confirm power, verify official installer ISO, and have) Tj
+T*
+( recovery media available.) Tj
+T*
+() Tj
+T*
+( 01 Record the original hardware) Tj
+T*
+( In Windows, launch System Information from Run and use PowerShell for the inventory. These) Tj
+T*
+( commands are not Linux commands.) Tj
+T*
+( msinfo32) Tj
+T*
+( Get-CimInstance Win32_Processor | Select-Object Name,NumberOfCores,NumberOfLogicalProcessors) Tj
+T*
+( Get-PhysicalDisk | Select-Object FriendlyName,MediaType,BusType,Size,HealthStatus) Tj
+T*
+( Get-CimInstance Win32_VideoController | Select-Object Name) Tj
+T*
+() Tj
+T*
+( Checkpoint: Record storage models, capacity, CPU and GPU.) Tj
+T*
+() Tj
+T*
+( 02 Prepare and boot the installer) Tj
+T*
+( Download Ubuntu Desktop from ubuntu.com/download/desktop, verify the image using Ubuntu's) Tj
+T*
+( published checksum and instructions, and write to a spare USB with a trusted imaging tool. The) Tj
+T*
+( exact original imaging options are not fully evidenced. Power down; select the USB in the boot menu) Tj
+T*
+( \(shown as Linpus Lite in this session\). Choose Ubuntu \(safe graphics\) if regular boot shows) Tj
+T*
+( corruption. Choose Try Ubuntu; stay offline.) Tj
+T*
+( lsblk) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TRAN,ROTA,TYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( Checkpoint: Identify each disk by model, capacity and transport. Do not erase the USB.) Tj
+T*
+() Tj
+T*
+( 03 Overwrite the old HDD \(optional, destructive\)) Tj
+T*
+( Only if you want to erase all HDD data and have verified backups and the unmounted target. This is) Tj
+T*
+( the actual command used on this machine.) Tj
+T*
+( sudo shred -v -n 1 /dev/sda) Tj
+T*
+() Tj
+T*
+( Checkpoint: 100% and prompt returned without errors. No forensic certification.) Tj
+T*
+() Tj
+T*
+( 04 Acquire NVMe tooling offline) Tj
+T*
+( If nvme-cli is absent, first try local archives. The first two checks failed in this session. Print the) Tj
+T*
+( package URL, use HTTPS on a separate trusted computer and transfer the package on a spare USB) Tj
+T*
+( into Downloads.) Tj
+T*
+( sudo nvme id-ctrl /dev/nvme0 -H) Tj
+T*
+( sudo apt-get --no-download install nvme-cli) Tj
+T*
+( sudo find /cdrom /var/cache/apt/archives -iname 'nvme-cli*.deb' 2>/dev/null) Tj
+T*
+( apt-get --print-uris --yes install nvme-cli) Tj
+T*
+() Tj
+T*
+( Checkpoint: Do not bypass browser security warnings. Use only the exact required package.) Tj
+T*
+() Tj
+T*
+( 05 Verify and install the package) Tj
+T*
+( Compare the SHA-256 digest with trusted local package metadata for the matching version. Install) Tj
+T*
+( only if they match; ensure the wildcard matches one intended file.) Tj
+T*
+( sha256sum ~/Downloads/nvme-cli*.deb) Tj
+T*
+( apt-cache show nvme-cli=2.8-1ubuntu0.1 | grep SHA256) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 30 of 33) Tj ET
+endstream
+endobj
+66 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 67 0 R >>
+endobj
+67 0 obj
+<< /Length 3626 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 7.627 Tf 9.763 TL 36 706 Td
+(sudo dpkg -i ~/Downloads/nvme-cli*.deb) Tj
+T*
+() Tj
+T*
+( Checkpoint: Hash match and successful package setup. Eject transfer USB; leave boot USB.) Tj
+T*
+() Tj
+T*
+( 06 Check NVMe capabilities) Tj
+T*
+( Use read-only commands to establish controller features, namespace and current block format.) Tj
+T*
+( sudo nvme id-ctrl /dev/nvme0 -H) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TYPE,MOUNTPOINTS) Tj
+T*
+( sudo nvme id-ns /dev/nvme0n1 -H) Tj
+T*
+() Tj
+T*
+( Checkpoint: This WD SN520 supported Format NVM, not Sanitize or crypto erase. Format index 0 was 512-byte) Tj
+T*
+( blocks.) Tj
+T*
+() Tj
+T*
+( 07 Erase the SSD \(destructive, optional\)) Tj
+T*
+( This permanently deletes the selected SSD contents. Only use this historical command when the) Tj
+T*
+( drive and supported format are verified and the intended target is unmounted. Keep power) Tj
+T*
+( connected.) Tj
+T*
+( sudo nvme format /dev/nvme0n1 --ses=1 --lbaf=0) Tj
+T*
+() Tj
+T*
+( Checkpoint: Controller reports successful namespace format. Do not assume forensic proof.) Tj
+T*
+() Tj
+T*
+( 08 Verify both drives) Tj
+T*
+( Check signatures and refresh the kernel's cached partition table.) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+( sudo wipefs -n /dev/nvme0n1) Tj
+T*
+( sudo blockdev --rereadpt /dev/nvme0n1) Tj
+T*
+( lsblk -e 7 -o PATH,SIZE,MODEL,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+( sudo wipefs -n /dev/sda) Tj
+T*
+() Tj
+T*
+( Checkpoint: No recognizable signatures; old partitions absent. If unexpected signatures remain, stop and investigate.) Tj
+T*
+() Tj
+T*
+( 09 Install encrypted Ubuntu) Tj
+T*
+( Close Terminal; launch Install Ubuntu. Select language/keyboard, skip Internet, select Interactive,) Tj
+T*
+( Default apps, no proprietary software for offline installation. Choose Erase disk and install >) Tj
+T*
+( Advanced features > Use LVM and encryption. Choose the 512 GB NVMe, NOT the secondary HDD.) Tj
+T*
+( Choose a strong unique disk passphrase; store a secure backup. Set local username and computer) Tj
+T*
+( name, require login password, choose time zone. Review summary and click Install only after) Tj
+T*
+( confirming target and LUKS \(LVM\). Restart; remove USB when requested.) Tj
+T*
+( Checkpoint: Unlock SSD and log in. Skip Ubuntu Pro and optional system data sharing; finish setup.) Tj
+T*
+() Tj
+T*
+( 10 Verify installed encryption and time) Tj
+T*
+( Open Terminal \(Ctrl+Alt+T\). Confirm the root filesystem is nested under crypto_LUKS and LVM. If) Tj
+T*
+( local time is wrong and you are offline, use your actual current date/time, not the historical) Tj
+T*
+( timestamp.) Tj
+T*
+( lsblk -e 7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+( timedatectl) Tj
+T*
+( sudo timedatectl set-ntp false) Tj
+T*
+( sudo timedatectl set-time "2026-12-01 17:12:00") Tj
+T*
+( timedatectl) Tj
+T*
+() Tj
+T*
+( Checkpoint: Correct local clock; re-enable NTP at step 19. EFI and /boot remain unencrypted.) Tj
+T*
+() Tj
+T*
+( 11 Identify and partition the lab HDD \(destructive\)) Tj
+T*
+( Confirm the separate SATA HDD by model; the next command replaces its partition table.) Tj
+T*
+( lsblk -d -o NAME,SIZE,MODEL,TRAN) Tj
+T*
+( sudo parted --script /dev/sda mklabel gpt mkpart primary 1MiB 100%) Tj
+T*
+( lsblk -e 7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 31 of 33) Tj ET
+endstream
+endobj
+68 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 69 0 R >>
+endobj
+69 0 obj
+<< /Length 3199 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.755 Tf 11.207 TL 36 706 Td
+(Checkpoint: sda1 created on HDD; Ubuntu SSD unchanged.) Tj
+T*
+() Tj
+T*
+( 12 Initialize and unlock LUKS2 \(destructive initialization\)) Tj
+T*
+( Type uppercase YES only when the warning names the intended empty partition. Choose a separate) Tj
+T*
+( strong passphrase. Enter it to unlock the mapper.) Tj
+T*
+( sudo cryptsetup luksFormat --type luks2 /dev/sda1) Tj
+T*
+( sudo cryptsetup open /dev/sda1 lab_storage) Tj
+T*
+( lsblk -e 7 -o NAME,SIZE,TYPE,FSTYPE,MOUNTPOINTS) Tj
+T*
+() Tj
+T*
+( Checkpoint: crypto_LUKS and lab_storage appear.) Tj
+T*
+() Tj
+T*
+( 13 Create filesystem and mount) Tj
+T*
+( The mkfs command destroys existing contents on the mapped volume. Never run it on a populated) Tj
+T*
+( drive or the raw LUKS partition.) Tj
+T*
+( sudo mkfs.ext4 -L A1G-LAB /dev/mapper/lab_storage) Tj
+T*
+( sudo mkdir -p /mnt/lab) Tj
+T*
+( sudo mount /dev/mapper/lab_storage /mnt/lab) Tj
+T*
+( df -h /mnt/lab) Tj
+T*
+() Tj
+T*
+( Checkpoint: Mounted ext4 volume with available space.) Tj
+T*
+() Tj
+T*
+( 14 Assign ownership and restrict permissions) Tj
+T*
+( Replace zer0:zer0 with your own local user and group if different. This changes the root directory of) Tj
+T*
+( the mounted lab filesystem.) Tj
+T*
+( sudo chown zer0:zer0 /mnt/lab) Tj
+T*
+( sudo chmod 700 /mnt/lab) Tj
+T*
+( ls -ld /mnt/lab) Tj
+T*
+() Tj
+T*
+( Checkpoint: drwx------ and correct owner/group.) Tj
+T*
+() Tj
+T*
+( 15 Read UUIDs and back up config) Tj
+T*
+( Record the UUID of the outer crypto_LUKS partition, not the inner ext4 UUID. Back up each original) Tj
+T*
+( configuration file before editing.) Tj
+T*
+( sudo blkid /dev/sda1 /dev/mapper/lab_storage) Tj
+T*
+( sudo cp -a /etc/crypttab /etc/crypttab.bak) Tj
+T*
+( sudo cp -a /etc/fstab /etc/fstab.bak) Tj
+T*
+( sudo cat /etc/crypttab /etc/fstab) Tj
+T*
+() Tj
+T*
+( Checkpoint: Original boot entries retained; two backup files created.) Tj
+T*
+() Tj
+T*
+( 16 Configure encryption at startup) Tj
+T*
+( Open the file, append only the following entry replacing <LUKS-UUID> with your actual outer UUID.) Tj
+T*
+( In Nano save using Ctrl+O, Enter, then Ctrl+X. Do not change the existing SSD entry.) Tj
+T*
+( sudo nano /etc/crypttab) Tj
+T*
+( # Text to add in Nano \(not a shell command\):) Tj
+T*
+( lab_storage UUID=<LUKS-UUID> none luks,nofail) Tj
+T*
+() Tj
+T*
+( Checkpoint: Separate passphrase retained; nofail marks the secondary device as nonessential.) Tj
+T*
+() Tj
+T*
+( 17 Configure persistent mount) Tj
+T*
+( Open fstab and append the entry below. Save and exit Nano. Reload systemd configuration and) Tj
+T*
+( validate.) Tj
+T*
+( sudo nano /etc/fstab) Tj
+T*
+( # Text to add in Nano \(not a shell command\):) Tj
+T*
+( /dev/mapper/lab_storage /mnt/lab ext4 defaults,nofail 0 2) Tj
+T*
+( # After saving and exiting Nano:) Tj
+T*
+( sudo systemctl daemon-reload) Tj
+T*
+( sudo findmnt --verify --verbose) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 32 of 33) Tj ET
+endstream
+endobj
+70 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 71 0 R >>
+endobj
+71 0 obj
+<< /Length 2808 >>
+stream
+0.06 0.13 0.21 rg
+0 734 612 58 re f
+1 1 1 rg
+BT /F2 13 Tf 36 759 Td (A1GH0ST / PEN FIELD REPORT) Tj ET
+BT /F2 8 Tf 36 744 Td (LINUX WORKSTATION BUILD - TEXT EDITION) Tj ET
+0.15 0.56 0.67 RG 36 724 m 576 724 l S
+0.07 0.12 0.17 rg
+BT /F1 8.738 Tf 11.184 TL 36 706 Td
+(Checkpoint: Zero parse errors and zero errors. Investigate unexpected warnings.) Tj
+T*
+() Tj
+T*
+( 18 Test and reboot) Tj
+T*
+( Unmount and remount using fstab, then verify the active mapping. Reboot after successful tests;) Tj
+T*
+( enter the passphrases when prompted.) Tj
+T*
+( sudo umount /mnt/lab) Tj
+T*
+( sudo mount /mnt/lab) Tj
+T*
+( findmnt /mnt/lab) Tj
+T*
+( sudo reboot) Tj
+T*
+( # After reboot and login:) Tj
+T*
+( findmnt /mnt/lab) Tj
+T*
+() Tj
+T*
+( Checkpoint: Must show /dev/mapper/lab_storage, ext4, rw. Do not write into /mnt/lab if unmounted.) Tj
+T*
+() Tj
+T*
+( 19 Enable firewall and connect) Tj
+T*
+( Use the baseline below on a local workstation; review remote access needs first if administering) Tj
+T*
+( remotely. Enable NTP, then connect to a trusted network.) Tj
+T*
+( sudo ufw status verbose) Tj
+T*
+( sudo ufw default deny incoming) Tj
+T*
+( sudo ufw default allow outgoing) Tj
+T*
+( sudo ufw enable) Tj
+T*
+( sudo ufw status verbose) Tj
+T*
+( sudo timedatectl set-ntp true) Tj
+T*
+() Tj
+T*
+( Checkpoint: Firewall active and logging on; check timedatectl after network connection for actual sync) Tj
+T*
+( \(recommended additional check\).) Tj
+T*
+() Tj
+T*
+( 20 Update operating system) Tj
+T*
+( Refresh repository indexes and upgrade; confirm when prompted. Reboot to use the new kernel.) Tj
+T*
+( sudo apt update) Tj
+T*
+( sudo apt upgrade) Tj
+T*
+( sudo reboot) Tj
+T*
+( # After reboot:) Tj
+T*
+( uname -r) Tj
+T*
+() Tj
+T*
+( Checkpoint: Record running kernel; this lab verified 7.0.0-44-generic.) Tj
+T*
+() Tj
+T*
+( 21 Install and verify GPU driver) Tj
+T*
+( Use the distro-recommended driver, not a version copied from this report. If prompted about Secure) Tj
+T*
+( Boot/MOK, follow the trusted Ubuntu enrollment process; do not disable Secure Boot blindly.) Tj
+T*
+( ubuntu-drivers devices) Tj
+T*
+( sudo ubuntu-drivers install) Tj
+T*
+( sudo reboot) Tj
+T*
+( # After reboot:) Tj
+T*
+( nvidia-smi) Tj
+T*
+() Tj
+T*
+( Checkpoint: Driver reports GPU and telemetry. This lab observed 595.99.02 and RTX 2060 with 6 GB VRAM.) Tj
+T*
+() Tj
+T*
+( Completion criteria) Tj
+T*
+( Ubuntu starts from the encrypted SSD; secondary LUKS storage unlocks and mounts at /mnt/lab;) Tj
+T*
+( UFW is active; updates and graphics driver are verified. Before storing valuable data, arrange) Tj
+T*
+( separate backups and LUKS recovery material. Android preparation is the next project, not part of) Tj
+T*
+( this build.) Tj
+ET
+0.15 0.56 0.67 RG 36 44 m 576 44 l S
+0.18 0.25 0.31 rg BT /F2 8 Tf 36 30 Td (A1Gh0st | Corrected report - text edition | Source page 33 of 33) Tj ET
+endstream
+endobj
+xref
+0 72
+0000000000 65535 f 
+0000000029 00000 n 
+0000000078 00000 n 
+0000000359 00000 n 
+0000000454 00000 n 
+0000000556 00000 n 
+0000000658 00000 n 
+0000000794 00000 n 
+0000002975 00000 n 
+0000003111 00000 n 
+0000005572 00000 n 
+0000005710 00000 n 
+0000008888 00000 n 
+0000009026 00000 n 
+0000009927 00000 n 
+0000010065 00000 n 
+0000013118 00000 n 
+0000013256 00000 n 
+0000014097 00000 n 
+0000014235 00000 n 
+0000017178 00000 n 
+0000017316 00000 n 
+0000018197 00000 n 
+0000018335 00000 n 
+0000021099 00000 n 
+0000021237 00000 n 
+0000022090 00000 n 
+0000022228 00000 n 
+0000025566 00000 n 
+0000025704 00000 n 
+0000026604 00000 n 
+0000026742 00000 n 
+0000029694 00000 n 
+0000029832 00000 n 
+0000030659 00000 n 
+0000030797 00000 n 
+0000033365 00000 n 
+0000033503 00000 n 
+0000034300 00000 n 
+0000034438 00000 n 
+0000037603 00000 n 
+0000037741 00000 n 
+0000040078 00000 n 
+0000040216 00000 n 
+0000041038 00000 n 
+0000041176 00000 n 
+0000043550 00000 n 
+0000043688 00000 n 
+0000046562 00000 n 
+0000046700 00000 n 
+0000047521 00000 n 
+0000047659 00000 n 
+0000048490 00000 n 
+0000048628 00000 n 
+0000051388 00000 n 
+0000051526 00000 n 
+0000054006 00000 n 
+0000054144 00000 n 
+0000056669 00000 n 
+0000056807 00000 n 
+0000059380 00000 n 
+0000059518 00000 n 
+0000061670 00000 n 
+0000061808 00000 n 
+0000064096 00000 n 
+0000064234 00000 n 
+0000067781 00000 n 
+0000067919 00000 n 
+0000071597 00000 n 
+0000071735 00000 n 
+0000074986 00000 n 
+0000075124 00000 n 
+trailer
+<< /Size 72 /Root 1 0 R /Info 5 0 R >>
+startxref
+77984
+%%EOF
