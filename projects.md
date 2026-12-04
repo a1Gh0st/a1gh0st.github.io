@@ -39,7 +39,7 @@ permalink: /projects/
         <span class="a1-status" style="background:#143a38;color:#86f1d4;border-color:#297e79;">Baseline operational</span>
       </div>
       <div class="a1-project-icon" aria-hidden="true">&gt;_</div>
-      <h3>Linux Workstation Build</h3>
+      <h3>Lenovo Legion Laptop: Cybersecurity Workstation</h3>
       <p>Repurposed a Lenovo Legion Y540 as a dedicated Ubuntu workstation with encrypted system and lab storage, a baseline firewall, and verified NVIDIA graphics.</p>
       <div class="a1-tags">
         <span>Ubuntu</span><span>LUKS2</span><span>UFW</span><span>System Hardening</span>
