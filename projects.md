@@ -23,7 +23,7 @@ permalink: /projects/
     <h1>Projects</h1>
     <p class="a1-lead">An evolving collection of independent builds, security experiments, and practical tools. Each entry records the work behind the result, including what is still unfinished.</p>
     <div class="a1-hero-meta">
-      <span><strong>02</strong> documented project entries</span>
+      <span><strong>03</strong> documented project entries</span>
       <span><strong>Clear status</strong> for every entry</span>
       <span><strong>Evidence</strong> before claims</span>
     </div>
@@ -33,6 +33,19 @@ permalink: /projects/
   <p class="a1-section-intro">Work is listed according to its actual progress. Planned work is not presented as a completed project.</p>
 
   <div class="a1-project-grid">
+    <article class="a1-project-card a1-primary-card">
+      <div class="a1-card-top">
+        <span class="a1-project-id">PROJECT 003</span>
+        <span class="a1-status" style="background:#143a38;color:#86f1d4;border-color:#297e79;">Baseline operational</span>
+      </div>
+      <div class="a1-project-icon" aria-hidden="true">&gt;_</div>
+      <h3>Linux Workstation Build</h3>
+      <p>Repurposed a Lenovo Legion Y540 as a dedicated Ubuntu workstation with encrypted system and lab storage, a baseline firewall, and verified NVIDIA graphics.</p>
+      <div class="a1-tags">
+        <span>Ubuntu</span><span>LUKS2</span><span>UFW</span><span>System Hardening</span>
+      </div>
+      <a class="a1-project-link" href="/projects/linux-workstation/">View project report →</a>
+    </article>
     <article class="a1-project-card a1-primary-card">
       <div class="a1-card-top">
         <span class="a1-project-id">PROJECT 002</span>
