@@ -1,19 +1,9 @@
 ---
 layout: default
 ---
-<link rel="stylesheet" href="/assets/main.css">
+<link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
 
-<nav style="background-color:#101827; padding:15px; border:1px solid #00e5ff; border-radius:6px;">
-  <a href="/" style="color:#00e5ff; background:transparent; text-decoration:none;">Home</a>
-  &nbsp; | &nbsp;
-  <a href="/about/" style="color:#00e5ff; background:transparent; text-decoration:none;">About A1Gh0st</a>
-  &nbsp; | &nbsp;
-  <a href="/goals/" style="color:#00e5ff; background:transparent; text-decoration:none;">Goals</a>
-  &nbsp; | &nbsp;
-  <a href="/projects/" style="color:#00e5ff; background:transparent; text-decoration:none;">Projects</a>
-  &nbsp; | &nbsp;
-  <a href="#connect-with-a1gh0st" style="color:#00e5ff; background:transparent; text-decoration:none;">Connect</a>
-</nav>
+{% include portfolio-nav.html %}
 
 <div style="text-align: center;">
   <img src="/986E615A-98FE-420B-9E24-6C757C8A68EC (1).PNG" alt="A1Gh0st Cybersecurity Mascot" width="300">

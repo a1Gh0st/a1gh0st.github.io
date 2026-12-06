@@ -4,7 +4,7 @@ title: Certification Goals | A1Gh0st
 permalink: /goals/
 ---
 
-<link rel="stylesheet" href="/assets/main.css">
+<link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
 
 <style>
 /* Self-contained Goals page styles. Kept separate from other pages. */
@@ -39,17 +39,7 @@ permalink: /goals/
 @media(max-width:680px){.a1g-grid{grid-template-columns:minmax(0,1fr)}.a1g-card{min-height:0}.a1g-section-head h2{font-size:1.35rem}}
 </style>
 
-<nav aria-label="Portfolio navigation" style="background-color:#101827; padding:15px; border:1px solid #00e5ff; border-radius:6px;">
-  <a href="/" style="color:#00e5ff; background:transparent; text-decoration:none;">Home</a>
-  &nbsp; | &nbsp;
-  <a href="/about/" style="color:#00e5ff; background:transparent; text-decoration:none;">About A1Gh0st</a>
-  &nbsp; | &nbsp;
-  <a href="/goals/" style="color:#00e5ff; background:transparent; text-decoration:none;">Goals</a>
-  &nbsp; | &nbsp;
-  <a href="/projects/" style="color:#00e5ff; background:transparent; text-decoration:none;">Projects</a>
-  &nbsp; | &nbsp;
-  <a href="/thm-writeups/" style="color:#00e5ff; background:transparent; text-decoration:none;">TryHackMe Write-ups</a>
-</nav>
+{% include portfolio-nav.html %}
 
 <main class="a1-goals">
   <header class="a1g-hero">

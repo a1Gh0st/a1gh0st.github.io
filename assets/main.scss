@@ -42,7 +42,45 @@ pre, code {
 .site-nav .page-link {
   color: #00e5ff;
 }
-/* A1Gh0st Navigation Styling */
+/* Shared portfolio navigation. Wrap links instead of clipping them on phones. */
+.a1-portfolio-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding: 0.5rem 0.65rem;
+  margin: 0 0 1rem;
+  background: #101827;
+  border: 1px solid #00e5ff;
+  border-radius: 6px;
+}
+.a1-portfolio-nav a,
+.a1-portfolio-nav a:visited {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 0.35rem 0.55rem;
+  border-radius: 4px;
+  background: transparent;
+  color: #00e5ff;
+  text-decoration: none;
+}
+.a1-portfolio-nav a:hover,
+.a1-portfolio-nav a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+.a1-portfolio-nav a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.a1-portfolio-nav a[aria-current="page"] {
+  background: #173047;
+  color: #e2e8f0;
+  text-decoration: underline;
+}
+
+/* Legacy navigation styling. */
 
 p:has(> strong > a) {
   background-color: #101827 !important;

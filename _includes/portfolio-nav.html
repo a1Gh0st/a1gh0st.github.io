@@ -1,0 +1,10 @@
+{% assign portfolio_routes = "/|/about/|/goals/|/projects/|/thm-writeups/" | split: "|" %}
+{% assign portfolio_labels = "Home|About A1Gh0st|Goals|Projects|TryHackMe Write-ups" | split: "|" %}
+<nav class="a1-portfolio-nav" aria-label="Portfolio navigation">
+  {% for route in portfolio_routes %}
+    <a href="{{ route | relative_url }}"{% if page.url == route %} aria-current="page"{% endif %}>{{ portfolio_labels[forloop.index0] }}</a>
+  {% endfor %}
+  {% if page.url == "/" %}
+    <a href="#connect-with-a1gh0st">Connect</a>
+  {% endif %}
+</nav>

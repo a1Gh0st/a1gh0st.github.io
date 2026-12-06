@@ -4,17 +4,9 @@ title: "Lenovo Legion Laptop: Cybersecurity Workstation | A1Gh0st"
 permalink: /projects/linux-workstation/
 ---
 
-<link rel="stylesheet" href="/assets/main.css">
+<link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
 
-<nav aria-label="Portfolio navigation" style="background-color:#101827; padding:15px; border:1px solid #00e5ff; border-radius:6px;">
-  <a href="/" style="color:#00e5ff; background:transparent; text-decoration:none;">Home</a>
-  &nbsp; | &nbsp;
-  <a href="/about/" style="color:#00e5ff; background:transparent; text-decoration:none;">About A1Gh0st</a>
-  &nbsp; | &nbsp;
-  <a href="/projects/" style="color:#00e5ff; background:transparent; text-decoration:none;">Projects</a>
-  &nbsp; | &nbsp;
-  <a href="/thm-writeups/" style="color:#00e5ff; background:transparent; text-decoration:none;">TryHackMe Write-ups</a>
-</nav>
+{% include portfolio-nav.html %}
 
 <div class="a1-projects a1-lab">
 <p class="a1-breadcrumb"><a href="/projects/">Projects</a> / Lenovo Legion Laptop: Cybersecurity Workstation</p>

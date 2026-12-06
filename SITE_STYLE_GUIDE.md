@@ -16,7 +16,8 @@ Keep all portfolio pages visually consistent with the A1Gh0st dark navy/cyan the
 5. **Use the established palette:** page `#090d16`, dark cards `#101827`, alternating rows `#142236`, headers `#173047`, cyan accent `#00e5ff`, readable text `#e2e8f0`.
 6. **Accessibility:** Ensure good text/background contrast; supply labels for any grid using `role="table"` and make code blocks selectable.
 7. **Content integrity:** Do not imply Kali commands were actually run, vulnerabilities confirmed, or a lab completed unless supported by evidence. Keep dates, source links, and status accurate.
-8. **Privacy:** Do not publish personal names, real user directories, hostnames, MAC addresses, API keys, tokens, or private network identifiers unintentionally.
+8. **Navigation:** Use `{% include portfolio-nav.html %}` for the main navigation. Edit the shared include and `.a1-portfolio-nav` styles rather than duplicating links across pages.
+9. **Privacy:** Do not publish personal names, real user directories, hostnames, MAC addresses, API keys, tokens, or private network identifiers unintentionally.
 
 ## Release checklist for each new technical report
 - [ ] Open the **deployed GitHub Pages URL** after it builds, not only the GitHub Markdown preview.
