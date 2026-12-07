@@ -46,6 +46,20 @@ and document my progress along the way.
 
 <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:20px;">
 
+  <a href="/thm-writeups/cyber-security-101/"
+     style="display:block; width:240px; max-width:100%; padding:20px;
+     background:#101827; border:1px solid #00e5ff;
+     border-radius:10px; text-decoration:none;">
+
+    <h3 style="color:#00e5ff; margin-top:0;">Cyber Security 101</h3>
+    <p style="color:#e2e8f0;">
+      Completed the pathway and earned all seven badges. This 59-page write-up
+      follows 56 room entries and explains what the evidence shows.
+    </p>
+
+    <p style="color:#00e5ff;">View Write-up →</p>
+  </a>
+
   <a href="/thm-writeups/pre-security/"
      style="display:block; width:240px; max-width:100%; padding:20px;
      background:#101827; border:1px solid #00e5ff;
