@@ -12,6 +12,8 @@ layout: default
   &nbsp; | &nbsp;
   <a href="/projects/" style="color:#00e5ff; background:transparent; text-decoration:none;">Projects</a>
   &nbsp; | &nbsp;
+  <a href="/study-materials/" style="color:#00e5ff; background:transparent; text-decoration:none;">Study Materials</a>
+  &nbsp; | &nbsp;
   <a href="#connect-with-a1gh0st" style="color:#00e5ff; background:transparent; text-decoration:none;">Connect</a>
 </nav>
 
@@ -34,7 +36,7 @@ A1Gh0st is a place to explore cybersecurity through practical experience and sha
 Here you'll find:
 
 - **[TryHackMe Write-ups](/thm-writeups/):** Lab walkthroughs, investigations, technical reports, and lessons learned.
-- **Cybersecurity Notes:** Networking, Linux, scripting, and security fundamentals.
+- **[Study Materials](/study-materials/):** Printable cybersecurity study guides and command references.
 - **[Projects](/projects/):** Tools, scripts, and hands-on cybersecurity exercises.
 - **Technical Progress:** Documented skills, completed learning paths, and new areas of study.
 
